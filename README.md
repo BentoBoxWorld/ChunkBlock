@@ -5,7 +5,7 @@
 
 One block, one chunk.
 
-[![Build Status](https://ci.codemc.org/buildStatus/icon?job=BentoBoxWorld/ChunkBlock)](https://ci.codemc.org/job/BentoBoxWorld/job/ChunkBlock/)[
+[![Build Status](https://ci.codemc.io/buildStatus/icon?job=BentoBoxWorld/ChunkBlock)](https://ci.codemc.io/job/BentoBoxWorld/job/ChunkBlock/)[
 ![Bugs](https://sonarcloud.io/api/project_badges/measure?project=BentoBoxWorld_ChunkBlock&metric=bugs)](https://sonarcloud.io/dashboard?id=BentoBoxWorld_ChunkBlock)
 [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=BentoBoxWorld_ChunkBlock&metric=reliability_rating)](https://sonarcloud.io/dashboard?id=BentoBoxWorld_ChunkBlock)
 [![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=BentoBoxWorld_ChunkBlock&metric=ncloc)](https://sonarcloud.io/dashboard?id=BentoBoxWorld_ChunkBlock)
