@@ -1,232 +1,239 @@
 protection:
   flags:
     CHUNKBLOCK_MAGIC_BLOCK:
-      name: Protection du Bloc Magique
+      name: Protection du bloc magique
       description: |-
         <aqua>Rang qui peut casser le bloc
-        magique s'il peut casser
-        des blocs.</aqua>
-      hint: "<red>Votre rang ne peut pas casser le bloc magique!</red>"
+        magique, s'il a le droit
+        de casser des blocs.</aqua>
+      hint: "<red>Ton rang ne peut pas casser le bloc magique !</red>"
+    CHUNKBLOCK_CLAIM_CHUNKS:
+      name: Réclamer des chunks
+      description: |-
+        <aqua>Rang qui peut dépenser le
+        crédit de niveaux de l'île
+        pour réclamer de nouveaux chunks.</aqua>
+      hint: "<red>Ton rang ne peut pas réclamer de chunks pour cette île !</red>"
     CHUNKBLOCK_START_SAFETY:
-      name: Sécurité de Départ
+      name: Sécurité au départ
       description: |-
         <aqua>Empêche les nouveaux joueurs
         de bouger pendant 1 minute
         pour qu'ils ne tombent pas.</aqua>
-      hint: "<red>Mouvement bloqué par sécurité pendant [number] secondes supplémentaires!</red>"
-      free-to-move: "<green>Vous êtes libre de bouger. Faites attention!</green>"
+      hint: "<red>Tu ne peux pas bouger, par sécurité, pendant encore [number] secondes !</red>"
+      free-to-move: "<green>Tu peux bouger. Fais attention !</green>"
     CHUNKBLOCK_BOSSBAR:
-      name: Barre de Boss
+      name: Barre de boss
       description: |-
-        <aqua>Affiche une barre de statut
+        <aqua>Affiche une barre de progression
         pour chaque phase.</aqua>
     CHUNKBLOCK_ACTIONBAR:
-      name: Barre d'Action
+      name: Barre d'action
       description: |-
-        <aqua>Affiche un statut
-        pour chaque phase
-        dans la Barre d'Action.</aqua>
-    CHUNKBLOCK_CLAIM_CHUNKS:
-      name: Réclamer des Blocs
-      description: |-
-        <aqua>Rang qui peut dépenser le
-        crédit de niveau de l'île
-        pour réclamer de nouveaux blocs.</aqua>
-      hint: "<red>Votre rang ne peut pas réclamer de blocs pour cette île!</red>"
+        <aqua>Affiche la progression
+        de chaque phase
+        dans la barre d'action.</aqua>
+
 chunkblock:
-  bossbar:
-    title: Blocs restants
-    title-prefix: "[title] | "
-    status: '<green>Blocs de phase </green><aqua>[done] </aqua><light_purple>/ </light_purple><aqua>[total]</aqua>'
-    color: RED
-    style: SEGMENTED_20
-    not-active: '<red>Boss Bar n''est pas actif pour cette île</red>'
-  actionbar:
-    status: "<green>Phase : </green><aqua>[phase-name] </aqua><light_purple>| </light_purple><green>Blocs : </green><aqua>[done] </aqua><light_purple>/ </light_purple><aqua>[total] </aqua><light_purple>| </light_purple><green>Progression : </green><aqua>[percent-done]</aqua>"
-    not-active: "<red>La barre d'action n'est pas active pour cette île</red>"
-  trophies:
-    awarded: "<gold><bold>Trophée remporté : </bold></gold>[name]<gold>!</gold>"
-    title-available: "<yellow>Votre île a remporté le titre </yellow>[title]<yellow> — activez-le et désactivez-le à l'aide de </yellow><aqua>/ch title</aqua><yellow>.</yellow>"
   chunks:
-    entry-denied: "<red>Ce bloc est verrouillé.</red>"
-    locked: "<red>Tu ne peux pas le toucher — le bloc est verrouillé.</red>"
-    claim-hint: "<yellow>Frappez la bordure pour réclamer ce bloc pour </yellow><aqua>[cost] </aqua><yellow>niveau(x) ! Vous avez </yellow><aqua>[credit] </aqua><yellow>niveau(x) de crédit.</yellow>"
-    claim-confirm: "<yellow>Réclamer ce bloc pour </yellow><aqua>[cost] </aqua><yellow>niveau(x) ? Cela vous laisse </yellow><aqua>[after] </aqua><yellow>niveau(x) de crédit. </yellow><gold>Accroupissez-vous et frappez la bordure à nouveau </gold><yellow>dans </yellow><aqua>[seconds]s </aqua><yellow>pour confirmer.</yellow>"
-    no-credit: "<red>Vous avez besoin de </red><aqua>[needed] </aqua><red>plus de niveau(x) de crédit pour réclamer ce bloc.</red>"
-    beyond-limit: "<red>Ce bloc dépasse la zone de protection de votre île.</red>"
-    claimed: "<green><bold>Bloc réclamé! </bold>Votre île a maintenant </green><aqua>[number] </aqua><green>blocs. Crédit restant: </green><aqua>[credit] </aqua><green>niveau(x).</green>"
-    credit: "<green>Vous pouvez réclamer </green><aqua>[count] </aqua><green>plus de bloc(s)! Allez à votre bordure et frappez-la où vous voulez grandir.</green>"
-    relocked: "<red>Le niveau de votre île a baissé — [count] bloc(s) à nouveau verrouillé(s), le plus récent d'abord. Regagnez les niveaux pour les réclamer!</red>"
-    ejected: "<red>Le bloc dans lequel vous étiez a été à nouveau verrouillé, vous avez donc été transféré en sécurité.</red>"
-    max-reached: "<light_purple>Votre île a atteint sa taille maximale de [number] blocs!</light_purple>"
-    ring-complete: "<gold><bold>Anneau [ring] complété! </bold>L'anneau entier autour de votre île est le vôtre — </gold><aqua>[chunks] </aqua><gold>blocs au total.</gold>"
-    ring-broadcast: "<gold>L'île de [name] a fermé l'anneau </gold><aqua>[ring] </aqua><gold>— </gold><aqua>[chunks] </aqua><gold>blocs et elle grandit encore!</gold>"
-    rings: "<green>Anneaux complétés: </green><aqua>[rings] </aqua><green>sur </green><aqua>[max]</aqua><green>.</green>"
-    ring-progress: "<yellow>Anneau [ring]: </yellow><aqua>[remaining]</aqua><yellow>/</yellow><aqua>[total]</aqua><yellow> blocs restants.</yellow>"
-    sethome-denied: "<red>Vous ne pouvez pas définir une maison dans un bloc verrouillé.</red>"
-    info: "<green>Blocs: </green><aqua>[unlocked]</aqua><green>/</green><aqua>[max]</aqua><green>. Crédit: </green><aqua>[credit] </aqua><green>niveau(x) — un bloc coûte </green><aqua>[cost]</aqua><green>.</green>"
+    entry-denied: "<red>Ce chunk est verrouillé.</red>"
+    locked: "<red>Tu ne peux pas toucher à ça, le chunk est verrouillé.</red>"
+    claim-hint: "<yellow>Frappe la bordure pour réclamer ce chunk pour </yellow><aqua>[cost] </aqua><yellow>niveau(x) ! Tu as </yellow><aqua>[credit] </aqua><yellow>niveau(x) de crédit.</yellow>"
+    claim-confirm: "<yellow>Réclamer ce chunk pour </yellow><aqua>[cost] </aqua><yellow>niveau(x) ? Il te restera </yellow><aqua>[after] </aqua><yellow>niveau(x) de crédit. </yellow><gold>Accroupis-toi et frappe à nouveau la bordure </gold><yellow>dans les </yellow><aqua>[seconds] s </aqua><yellow>pour confirmer.</yellow>"
+    no-credit: "<red>Il te manque </red><aqua>[needed] </aqua><red>niveau(x) de crédit pour réclamer ce chunk.</red>"
+    beyond-limit: "<red>Ce chunk est en dehors de la zone de protection de ton île.</red>"
+    claimed: "<green><bold>[name] a réclamé un chunk ! </bold>Ton île fait maintenant </green><aqua>[number] </aqua><green>chunks. Crédit restant : </green><aqua>[credit] </aqua><green>niveau(x).</green>"
+    credit: "<green>Tu peux encore réclamer </green><aqua>[count] </aqua><green>chunk(s) ! Va jusqu'à ta bordure et frappe-la là où tu veux t'agrandir.</green>"
+    relocked: "<red>Le niveau de ton île a baissé : [count] chunk(s) à nouveau verrouillé(s), en commençant par les plus récents. Regagne les niveaux pour les réclamer à nouveau !</red>"
+    ejected: "<red>Le chunk où tu te trouvais a été reverrouillé, alors tu as été mis en sécurité.</red>"
+    max-reached: "<light_purple>Ton île a atteint sa taille maximale de [number] chunks !</light_purple>"
+    ring-complete: "<gold><bold>Anneau [ring] terminé ! </bold>Tout l'anneau autour de ton île est à toi : </gold><aqua>[chunks] </aqua><gold>chunks au total.</gold>"
+    ring-broadcast: "<gold>L'île de [name] a bouclé l'anneau </gold><aqua>[ring] </aqua><gold>: </gold><aqua>[chunks] </aqua><gold>chunks, et elle continue de grandir !</gold>"
+    rings: "<green>Anneaux terminés : </green><aqua>[rings] </aqua><green>sur </green><aqua>[max]</aqua><green>.</green>"
+    ring-progress: "<yellow>Anneau [ring] : </yellow><aqua>[remaining]</aqua><yellow>/</yellow><aqua>[total]</aqua><yellow> chunks restants.</yellow>"
+    sethome-denied: "<red>Tu ne peux pas définir ta maison dans un chunk verrouillé.</red>"
+    info: "<green>Chunks : </green><aqua>[unlocked]</aqua><green>/</green><aqua>[max]</aqua><green>. Crédit : </green><aqua>[credit] </aqua><green>niveau(x), un chunk coûte </green><aqua>[cost]</aqua><green>.</green>"
     map:
-      title: "<green>Territoire de votre île ([unlocked]/[max] blocs):</green>"
+      title: "<green>Territoire de ton île ([unlocked]/[max] chunks) :</green>"
       row: "<green>[row]</green>"
-      legend: "<green>■ le vôtre </green><yellow>▣ réclamable ([cost] niveau(x) chacun) </yellow><gray>□ verrouillé </gray><gold>◎ centre </gold><aqua>◆ vous</aqua>"
-      you-are-here: "<aqua>Vous êtes sur le bloc marqué.</aqua>"
+      legend: "<green>■ à toi </green><yellow>▣ à réclamer ([cost] niveau(x) chacun) </yellow><gray>□ verrouillé </gray><gold>◎ centre </gold><aqua>◆ toi</aqua>"
+      you-are-here: "<aqua>Tu es sur le chunk marqué.</aqua>"
+    # La carte en boîte de dialogue : un bouton par chunk. Les infobulles s'affichent au survol d'un chunk.
+    # Ces textes sont en MiniMessage, à utiliser pour tout nouveau texte. Les anciens codes & marchent toujours.
     dialog:
       close: "<white>Fermer"
-      view-island: "<gold>Centrer sur votre île"
-      view-player: "<aqua>Centrer sur votre position"
+      view-island: "<gold>Centrer sur ton île"
+      view-player: "<aqua>Centrer sur ta position"
       pan-north: "<white>Faire défiler la carte vers le nord"
       pan-south: "<white>Faire défiler la carte vers le sud"
       pan-east: "<white>Faire défiler la carte vers l'est"
       pan-west: "<white>Faire défiler la carte vers l'ouest"
-      arrow-to-island: "<gold>Le centre de votre île est par ici"
-      arrow-to-player: "<aqua>Vous êtes par ici"
+      arrow-to-island: "<gold>Le centre de ton île est par là"
+      arrow-to-player: "<aqua>Tu es par là"
       tooltip:
-        center: "<gold>Le bloc central — votre bloc magique est ici.</gold>"
-        owned: "<green>Bloc [x], [z] — le vôtre.</green>"
-        claimable: "<yellow>Bloc [x], [z] — réclamable pour <aqua>[cost]</aqua> niveau(x). Allez à cette bordure et frappez-la.</yellow>"
-        no-credit: "<yellow>Bloc [x], [z] — coûte <aqua>[cost]</aqua> niveau(x). Vous avez besoin de <red>[needed]</red> plus de niveau(x) de crédit.</yellow>"
-        locked: "<gray>Bloc [x], [z] — verrouillé. Réclamez votre chemin vers celui-ci.</gray>"
-        you-are-here: "<aqua>Vous êtes debout ici.</aqua>"
+        center: "<gold>Le chunk central : ton bloc magique est ici."
+        owned: "<green>Chunk [x], [z] : à toi."
+        claimable: "<yellow>Chunk [x], [z] : à réclamer pour <aqua>[cost]</aqua> niveau(x). Va jusqu'à cette bordure et frappe-la."
+        no-credit: "<yellow>Chunk [x], [z] : coûte <aqua>[cost]</aqua> niveau(x). Il te manque <red>[needed]</red> niveau(x) de crédit."
+        locked: "<gray>Chunk [x], [z] : verrouillé. Réclame des chunks jusqu'à lui."
+        you-are-here: "<aqua>Tu es ici."
+  bossbar:
+    title: "Blocs restants"
+    title-prefix: "[title] | "
+    status: "[island-title]<green>Blocs de la phase </green><aqua>[done] </aqua><light_purple>/ </light_purple><aqua>[total]</aqua>"
+    # RED, WHITE, PINK, BLUE, GREEN, YELLOW ou PURPLE
+    color: RED
+    # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+    style: SEGMENTED_20
+    not-active: "<red>La barre de boss n'est pas active pour cette île</red>"
+  actionbar:
+    status: "<green>Phase : </green><aqua>[phase-name] </aqua><light_purple>| </light_purple><green>Blocs : </green><aqua>[done] </aqua><light_purple>/ </light_purple><aqua>[total] </aqua><light_purple>| </light_purple><green>Progression : </green><aqua>[percent-done]</aqua>"
+    not-active: "<red>La barre d'action n'est pas active pour cette île</red>"
+  trophies:
+    awarded: "<gold><bold>Trophée gagné : </bold></gold>[name]<gold> !</gold>"
+    title-available: "<yellow>Ton île a gagné le titre </yellow>[title]<yellow>. Active-le ou désactive-le avec </yellow><aqua>/ch title</aqua><yellow>.</yellow>"
   commands:
+    chunks:
+      description: "affiche tes chunks débloqués et une carte de ton territoire"
+    ledger:
+      description: "affiche les contributions des membres de l'équipe"
+      parameters: "[jours]"
+      header: "<green>Registre des contributions de l'île </green><gray>([window])</gray>"
+      all-time: "depuis le début"
+      last-days: "[days] derniers jours"
+      row: "<gray> - </gray><aqua>[name]</aqua><gray> : </gray><green>[blocks]</green><gray> blocs, </gray><green>[chunks]</green><gray> chunks, </gray><green>[rings]</green><gray> anneaux</gray>"
+      total: "<gold>Total : </gold><green>[blocks]</green><gold> blocs, </gold><green>[chunks]</green><gold> chunks, </gold><green>[rings]</green><gold> anneaux</gold>"
+      no-activity: "<gray>Aucune activité enregistrée pour l'instant.</gray>"
+    title:
+      description: "affiche ou masque le titre de ton île, ou en choisit un"
+      parameters: "[list | trophy-id | none]"
+      header: "<green>Trophées de ton île :</green>"
+      trophy-entry: "<gray> - </gray>[name]"
+      title-entry: "<gray> - </gray>[name]<gray> : titre </gray>[title]<gray> (</gray><aqua>/ch title [id]</aqua><gray>)</gray>"
+      none-earned-yet: "<gray>Ton île n'a encore gagné aucun trophée.</gray>"
+      active: "<green>Titre actif : </green>[title]"
+      no-active: "<gray>Aucun titre actif. Choisis-en un avec </gray><aqua>/ch title</aqua><gray>.</gray>"
+      set: "<green>Le titre de ton île est maintenant </green>[title]<green>.</green>"
+      cleared: "<green>Ton île n'affiche plus de titre.</green>"
+      toggled-on: "<green>Le titre d'île </green>[title]<green> est maintenant affiché.</green>"
+      toggled-off: "<yellow>Le titre d'île </yellow>[title]<yellow> est maintenant masqué.</yellow>"
+      not-earned: "<red>Ton île n'a gagné aucun trophée avec ce titre.</red>"
     admin:
-      setcount:
-        parameters: <nom> <nombre> [DuréeDeVie]
-        description: Définir le nombre de blocks du joueur
-        set: '<green>Le compte de [name] est défini sur [number].</green>'
-        set-lifetime: '<green>La durée de vie de [name] est de [number]</green>'
-      setchest:
-        parameters: <phase> <rareté>
-        description: mettre le coffre regardé dans une phase avec la rareté spécifiée
-        chest-is-empty: '<red>Ce coffre est vide donc il ne peut pas être ajouté</red>'
-        unknown-phase: '<red>Phase inconnue. Utilisez tab-complete pour les voir</red>'
-        unknown-rarity: '<red>Rareté inconnue. Utilisez COMMON, UNCOMMON, RARE ou EPIC</red>'
-        look-at-chest: '<red>Regardez un coffre rempli pour le placer</red>'
-        only-single-chest: '<red>Seuls les coffres simples peuvent être définis</red>'
-        success: '<green>Le coffre a été ajouté avec succès à la phase</green>'
-        failure: '<red>Le coffre n''a pas pu être ajouté à la phase! Voir la console pour les erreurs</red>'
-      sanity:
-        parameters: <phase>
-        description: >-
-          afficher un contrôle d'intégrité des probabilités de phase dans la
-          console
-        see-console: '<green>Voir la console pour le rapport</green>'
-      bypass:
-        description: "basculer l'application de verrouillage des blocs pour vous-même"
-        "on": "<green>Vous contournez maintenant les verrous de bloc. Les visuels de bordure sont cachés pour vous.</green>"
-        "off": "<green>Les verrous de bloc s'appliquent à nouveau à vous.</green>"
       chunks:
-        parameters: "<player> [reset]"
-        description: "inspecter les blocs déverrouillés d'un joueur ou les réinitialiser au début"
-        info: "<green>[name]: </green><aqua>[number]</aqua><green>/</green><aqua>[max] </aqua><green>blocs, </green><aqua>[spent] </aqua><green>niveau(x) dépensé(s), </green><aqua>[credit] </aqua><green>crédit.</green>"
-        reset: "<green>Les blocs de [name] ont été à nouveau verrouillés au seul bloc central.</green>"
+        parameters: "<joueur> [reset]"
+        description: "affiche les chunks débloqués d'un joueur, ou les reverrouille pour revenir au départ"
+        info: "<green>[name] : </green><aqua>[number]</aqua><green>/</green><aqua>[max] </aqua><green>chunks, </green><aqua>[spent] </aqua><green>niveau(x) dépensé(s), </green><aqua>[credit] </aqua><green>de crédit.</green>"
+        reset: "<green>Les chunks de [name] ont été reverrouillés : il ne reste que le chunk central.</green>"
+      bypass:
+        description: "active ou désactive pour toi le verrouillage des chunks"
+        "on": "<green>Tu ignores maintenant le verrouillage des chunks. Les bordures ne s'affichent plus pour toi.</green>"
+        "off": "<green>Le verrouillage des chunks s'applique de nouveau à toi.</green>"
+      setcount:
+        parameters: "<nom> <nombre> [lifetime]"
+        description: "définit le compteur de blocs du joueur"
+        set: "<green>Compteur de [name] défini à [number]</green>"
+        set-lifetime: "<green>Compteur total de [name] défini à [number]</green>"
+      setchest:
+        parameters: "<phase> <rareté>"
+        description: "ajoute le coffre que tu regardes à une phase, avec la rareté indiquée"
+        chest-is-empty: "<red>Ce coffre est vide, impossible de l'ajouter</red>"
+        unknown-phase: "<red>Phase inconnue. Utilise la touche Tab pour voir la liste</red>"
+        unknown-rarity: "<red>Rareté inconnue. Utilise COMMON, UNCOMMON, RARE ou EPIC</red>"
+        look-at-chest: "<red>Regarde un coffre rempli pour l'ajouter</red>"
+        only-single-chest: "<red>Seuls les coffres simples peuvent être ajoutés</red>"
+        success: "<green>Coffre ajouté à la phase</green>"
+        failure: "<red>Impossible d'ajouter le coffre à la phase ! Regarde la console pour les erreurs</red>"
+      sanity:
+        parameters: "<phase>"
+        description: "affiche dans la console une vérification des probabilités de la phase"
+        see-console: "<green>Regarde la console pour le rapport</green>"
       phases:
-        description: "ouvrir l'éditeur d'ordre de phase"
-        no-index: "<red>Aucun index de phase chargé, les phases ne peuvent donc pas être réordonnées</red>"
-        saved: "<green>Ordre de phase enregistré et appliqué</green>"
-        save-failed: "<red>Impossible d'enregistrer l'ordre de phase! Voir la console pour les erreurs</red>"
+        description: "ouvre l'éditeur d'ordre des phases"
+        no-index: "<red>Aucun index de phases chargé, impossible de réordonner les phases</red>"
+        saved: "<green>Ordre des phases enregistré et appliqué</green>"
+        save-failed: "<red>Impossible d'enregistrer l'ordre des phases ! Regarde la console pour les erreurs</red>"
         gui:
-          title: "<dark_green>Ordre des Phases</dark_green>"
-          info-title: "<white>Comment utiliser</white>"
+          title: "<dark_green>Ordre des phases</dark_green>"
+          info-title: "<white>Mode d'emploi</white>"
           instructions: |-
-            <gray>Cliquez sur une phase pour la ramasser,
-            puis cliquez où elle doit aller.
-            Clic droit pour basculer une phase
-            activée ou désactivée.</gray>
-          repeat: "<gray>Après la dernière phase, le décompte passe à </gray><aqua>[number]</aqua>"
+            <gray>Clique sur une phase pour la prendre,
+            puis clique là où elle doit aller.
+            Clic droit pour activer ou
+            désactiver une phase.</gray>
+          repeat: "<gray>Après la dernière phase, le compteur passe à </gray><aqua>[number]</aqua>"
           phase-name: "<green>[name]</green>"
-          start: "<gray>Début: </gray><aqua>[number]</aqua>"
-          length: "<gray>Longueur: </gray><aqua>[number]</aqua>"
-          disabled: "<red>Désactivé</red>"
+          start: "<gray>Début : </gray><aqua>[number]</aqua>"
+          length: "<gray>Longueur : </gray><aqua>[number]</aqua>"
+          disabled: "<red>Désactivée</red>"
           version-locked: "<red>Nécessite Minecraft [version]+</red>"
-          pick-up: "<yellow>Cliquez pour déplacer</yellow>"
-          toggle: "<yellow>Clic droit pour basculer</yellow>"
-          set-length: "<yellow>Maj+clic gauche pour définir la longueur</yellow>"
-          drop-here: "<yellow>Cliquez pour déposer ici</yellow>"
-          drop-at-end: "<green>Déposer à la fin</green>"
-          held: "<yellow>Déplacement: [name]</yellow>"
-          put-back: "<yellow>Cliquez pour remettre</yellow>"
-          enter-length: "<yellow>Entrez une nouvelle longueur dans le chat pour </yellow><green>[name] </green><yellow>- actuellement </yellow><aqua>[number] </aqua><yellow>blocs. Tapez </yellow><red>cancel </red><yellow>pour conserver.</yellow>"
+          pick-up: "<yellow>Clique pour déplacer</yellow>"
+          toggle: "<yellow>Clic droit pour activer ou désactiver</yellow>"
+          set-length: "<yellow>Maj + clic gauche pour définir la longueur</yellow>"
+          drop-here: "<yellow>Clique pour la poser ici</yellow>"
+          drop-at-end: "<green>Poser à la fin</green>"
+          held: "<yellow>Déplacement : [name]</yellow>"
+          put-back: "<yellow>Clique pour la remettre</yellow>"
+          enter-length: "<yellow>Saisis dans le chat une nouvelle longueur pour </yellow><green>[name] </green><yellow>(actuellement </yellow><aqua>[number] </aqua><yellow>blocs). Tape </yellow><red>cancel </red><yellow>pour la garder.</yellow>"
           invalid-length: "<red>La longueur doit être un nombre entier supérieur à 0</red>"
-          length-cancelled: "<red>Longueur non modifiée</red>"
+          length-cancelled: "<red>Longueur inchangée</red>"
           cancel-word: "cancel"
     count:
-      description: afficher le nombre de blocs et la phase
-      info: '<green>Vous êtes sur le bloc </green><aqua>[number] dans la phase </aqua><green>[name]</green>'
+      description: affiche le compteur de blocs et la phase
+      info: "<green>Tu es au bloc </green><aqua>[number] de la phase </aqua><green>[name]</green>"
     info:
-      count: '<green>L''île est sur le bloc </green><aqua>[number]</aqua><green> dans la phase </green><aqua>[name] </aqua><green>. Nombre de durée de vie </green><aqua>[lifetime] </aqua><green>.</green>'
+      count: "<green>L'île est au bloc </green><aqua>[number] </aqua><green>de la phase </green><aqua>[name]</aqua><green>. Compteur total : </green><aqua>[lifetime]</aqua><green>.</green>"
     phases:
-      description: afficher une liste de toutes les phases
-      title: '<dark_green>Phases ChunkBlock</dark_green>'
-      name-syntax: '<green>[name]</green>'
-      description-syntax: '<aqua>[number] blocs</aqua>'
+      description: affiche la liste de toutes les phases
+      title: "<dark_green>Phases de ChunkBlock</dark_green>"
+      name-syntax: "<green>[name]</green>"
+      description-syntax: "<aqua>[number] blocs</aqua>"
     island:
       bossbar:
-        description: bascule la barre de boss de phase
-        status_on: '<aqua>Bossbar a </aqua><green>activé</green>'
-        status_off: '<aqua>Bossbar </aqua><green>désactivé</green>'
+        description: "affiche ou masque la barre de boss des phases"
+        status_on: "<aqua>Barre de boss </aqua><green>activée</green>"
+        status_off: "<aqua>Barre de boss </aqua><red>désactivée</red>"
       actionbar:
-        description: "active/désactive la barre d'action de phase"
+        description: "affiche ou masque la barre d'action des phases"
         status_on: "<aqua>Barre d'action </aqua><green>activée</green>"
         status_off: "<aqua>Barre d'action </aqua><red>désactivée</red>"
       setcount:
-        parameters: <compte>
-        description: définir le nombre de blocs à la valeur précédemment terminée
-        set: '<green>Nombre défini sur [number].</green>'
-        too-high: "<red>Le maximum que vous pouvez définir est [number] !</red>"
+        parameters: "<nombre>"
+        description: "remet le compteur de blocs à une valeur déjà atteinte"
+        set: "<green>Compteur défini à [number].</green>"
+        too-high: "<red>Le maximum que tu peux définir est [number] !</red>"
     respawn-block:
-      description: réapparaît le bloc magique dans les situations où il disparaît
-      block-exist: >-
-        &un bloc existe, n'a pas nécessité de réapparition. Je l'ai noté pour
-        toi.
-      block-respawned: '&un bloc réapparu.'
-    chunks:
-      description: "afficher vos blocs déverrouillés et une carte de votre territoire"
-    ledger:
-      description: "afficher les contributions des membres de l'équipe"
-      parameters: "[days]"
-      header: "<green>Registre de Contribution de l'Île </green><gray>([window])</gray>"
-      all-time: "tout le temps"
-      last-days: "derniers [days] jours"
-      row: "<gray> - </gray><aqua>[name]</aqua><gray>: </gray><green>[blocks]</green><gray> blocs, </gray><green>[chunks]</green><gray> morceaux, </gray><green>[rings]</green><gray> anneaux</gray>"
-      total: "<gold>Total: </gold><green>[blocks]</green><gold> blocs, </gold><green>[chunks]</green><gold> morceaux, </gold><green>[rings]</green><gold> anneaux</gold>"
-      no-activity: "<gray>Aucune activité enregistrée pour l'instant.</gray>"
-    title:
-      description: "basculer le titre de votre île allumé/éteint, ou en choisir un"
-      parameters: "[list | trophy-id | none]"
-      header: "<green>Trophées de votre île:</green>"
-      trophy-entry: "<gray> - </gray>[name]"
-      title-entry: "<gray> - </gray>[name]<gray> — titre </gray>[title]<gray> (</gray><aqua>/ch title [id]</aqua><gray>)</gray>"
-      none-earned-yet: "<gray>Votre île n'a pas encore remporté de trophées.</gray>"
-      active: "<green>Titre actif: </green>[title]"
-      no-active: "<gray>Aucun titre n'est actif. Choisissez-en un avec </gray><aqua>/ch title</aqua><gray>.</gray>"
-      set: "<green>Le titre de votre île est maintenant </green>[title]<green>.</green>"
-      cleared: "<green>Votre île n'affiche plus de titre.</green>"
-      toggled-on: "<green>Le titre de l'île </green>[title]<green> s'affiche maintenant.</green>"
-      toggled-off: "<yellow>Le titre de l'île </yellow>[title]<yellow> est maintenant caché.</yellow>"
-      not-earned: "<red>Votre île n'a pas remporté un trophée avec ce titre.</red>"
+      description: "fait réapparaître le bloc magique s'il a disparu"
+      block-exist: "<green>Le bloc existe, pas besoin de le faire réapparaître. Je te l'ai marqué.</green>"
+      block-respawned: "<green>Bloc réapparu.</green>"
   phase:
-    insufficient-level: Ton niveau d'île est trop bas ! Il doit être de [number] au minimum.
-    insufficient-funds: Tu n'as pas les fonds nécessaire ! Tu dois au moins avoir [number].
-    insufficient-bank-balance: >-
-      Ta banque d'île n'a pas les fonds nécessaire ! Vous devez au moins avoir
-      [number].
-    insufficient-permission: "<red>Vous ne pouvez pas continuer jusqu'à ce que vous obteniez l'autorisation de [name] !</red>"
-    cooldown: '<red>La prochaine étape sera disponible dans [number] secondes!</red>'
+    insufficient-level: "<red>Le niveau de ton île est trop bas pour continuer ! Il doit être de [number].</red>"
+    insufficient-funds: "<red>Tu n'as pas assez d'argent pour continuer ! Il te faut [number].</red>"
+    insufficient-bank-balance: "<red>Le solde de la banque de l'île est trop bas pour continuer ! Il doit être de [number].</red>"
+    insufficient-permission: "<red>Tu ne peux pas aller plus loin tant que tu n'as pas la permission [name] !</red>"
+    cooldown: "<red>La prochaine phase sera disponible dans [number] secondes !</red>"
+  finale:
+    start: "<dark_red><bold>[name]</bold></dark_red> <red>surgit du bloc magique ! Bats-le pour continuer.</red>"
+    defeat-boss: "<red>Le bloc magique est scellé tant que [name] n'est pas vaincu !</red>"
+    defeated: "<green><bold>[name]</bold></green> <green>a été vaincu ! Le bloc magique est de nouveau à toi.</green>"
+    pending: "<red>Boss de phase : <bold>[name]</bold> - frappe le bloc magique pour l'affronter</red>"
+    retreat: "<yellow>[name] s'est retiré. Frappe le bloc magique quand tu es prêt à l'affronter à nouveau.</yellow>"
   placeholders:
     infinite: Infini
     my-island-phase-default: Inconnue
   gui:
     titles:
-      phases: '<black><bold>Phases ChunkBlock</bold></black>'
+      phases: '<black><bold>Phases de ChunkBlock</bold></black>'
     buttons:
       previous:
-        name: '<white><bold>Page Précédente</bold></white>'
-        description: '<gray>Aller à la page [number]</gray>'
+        name: "<white><bold>Page précédente</bold></white>"
+        description: |-
+          <gray>Aller à la page [number]</gray>
       next:
-        name: '<white><bold>Page Suivante</bold></white>'
-        description: '<gray>Aller à la page [number]</gray>'
+        name: "<white><bold>Page suivante</bold></white>"
+        description: |-
+          <gray>Aller à la page [number]</gray>
       phase:
-        name: '& l [phase]'
+        name: "<white><bold>[phase]</bold></white>"
         description: |-
           [starting-block]
           [biome]
@@ -234,20 +241,19 @@ chunkblock:
           [economy]
           [level]
           [permission]
-        starting-block: '<gray>Commence après avoir détruit </gray><yellow>[number] blocs.</yellow>'
-        biome: "<gray>Biome : </gray><yellow>[biome]</yellow>"
-        bank: '<gray>Requiert </gray><yellow>$[number] </yellow><gray>dans ta banque.</gray>'
-        economy: '<gray>Requiert </gray><yellow>$[number] </yellow><gray>dans ton solde.</gray>'
-        level: '<gray>Requiert </gray><yellow>[number] </yellow><gray>niveaux d''île.</gray>'
-        permission: '<gray>Requiert la permission : `</gray><yellow>[permission]</yellow><gray>` .</gray>'
-        blocks-prefix: '<gray>Blocs en phase -</gray>'
-        blocks: '<yellow>[name],</yellow>'
+          [blocks]
+        starting-block: "<gray>Commence après avoir cassé </gray><yellow>[number] blocs.</yellow>"
+        biome: "<gray>Biome : </gray><yellow>[biome]</yellow>"
+        bank: "<gray>Nécessite </gray><yellow>$[number] </yellow><gray>sur le compte en banque.</gray>"
+        economy: "<gray>Nécessite </gray><yellow>$[number] </yellow><gray>sur le compte du joueur.</gray>"
+        level: "<gray>Nécessite le niveau d'île </gray><yellow>[number]</yellow><gray>.</gray>"
+        permission: "<gray>Nécessite la permission `</gray><yellow>[permission]</yellow><gray>`.</gray>"
+        blocks-prefix: '<gray>Blocs de la phase - </gray>'
+        blocks: '<yellow>[name], </yellow>'
         wrap-at: '50'
     tips:
-      click-to-previous: '<yellow>Click </yellow><gray>pour voir la page précédente.</gray>'
-      click-to-next: '<yellow>Click </yellow><gray>pour voir la page suivante.</gray>'
-      click-to-change: '<yellow>Click </yellow><gray>pour changer.</gray>'
+      click-to-previous: "<yellow>Clique </yellow><gray>pour voir la page précédente.</gray>"
+      click-to-next: "<yellow>Clique </yellow><gray>pour voir la page suivante.</gray>"
+      click-to-change: "<yellow>Clique </yellow><gray>pour changer.</gray>"
   island:
-    starting-hologram: |-
-      <green>Bienvenue sur ChunkBlock
-      </green><yellow>Mine ce bloc pour commencer</yellow>
+    starting-hologram: "<green>Bienvenue dans ChunkBlock\n</green><yellow>Casse ce bloc pour commencer</yellow>"
